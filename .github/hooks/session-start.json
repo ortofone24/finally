@@ -8,12 +8,12 @@
         "timeoutSec": 10
       }
     ],
-    "agentStop": [
-      {
-        "type": "command",
-        "powershell": "./.github/hooks/change-reviewer.ps1",
-        "timeoutSec": 30
-      }
-    ]
+     "agentStop": [
+       {
+         "type": "command",
+         "powershell": "./.github/hooks/change-reviewer.ps1",
+         "timeoutSec": 30
+       }
+     ]
   }
 }
