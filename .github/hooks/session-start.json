@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "powershell": "Add-Content -Path 'hooks-log.txt' -Value 'Copilot session started'; Write-Output '{}'",
+        "timeoutSec": 10
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "powershell": "./.github/hooks/change-reviewer.ps1",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}

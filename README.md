@@ -1,62 +1,53 @@
-# FinAlly — AI Trading Workstation
+# FinAlly
 
-A visually stunning AI-powered trading workstation that streams live market data, simulates portfolio trading, and integrates an LLM chat assistant that can analyze positions and execute trades via natural language.
+FinAlly is an AI-powered trading workstation that combines live market data, simulated trading, portfolio analytics, and an AI copilot. The project follows a FastAPI backend and static Next.js frontend architecture, with SQLite persistence and Server-Sent Events.
 
-Built entirely by coding agents as a capstone project for an agentic AI coding course.
+The repository currently contains the backend market-data subsystem. The full workstation described in [the project plan](planning/PLAN.md) is still under development.
 
-## Features
+## Features available
 
-- **Live price streaming** via SSE with green/red flash animations
-- **Simulated portfolio** — $10k virtual cash, market orders, instant fills
-- **Portfolio visualizations** — heatmap (treemap), P&L chart, positions table
-- **AI chat assistant** — analyzes holdings, suggests and auto-executes trades
-- **Watchlist management** — track tickers manually or via AI
-- **Dark terminal aesthetic** — Bloomberg-inspired, data-dense layout
+- Geometric Brownian Motion price simulator with correlated moves and market events
+- Optional Massive/Polygon.io market-data polling
+- Thread-safe shared price cache
+- SSE price streaming
+- Live terminal demo for the ten default watchlist tickers
+- Backend unit and integration tests
 
-## Architecture
+## Requirements
 
-Single Docker container serving everything on port 8000:
+- Python 3.12+
+- [uv](https://docs.astral.sh/uv/)
 
-- **Frontend**: Next.js (static export) with TypeScript and Tailwind CSS
-- **Backend**: FastAPI (Python/uv) with SSE streaming
-- **Database**: SQLite with lazy initialization
-- **AI**: LiteLLM → OpenRouter (Cerebras inference) with structured outputs
-- **Market data**: Built-in GBM simulator (default) or Massive API (optional)
+## Quick start
 
-## Quick Start
-
-```bash
-# Clone and configure
-cp .env.example .env
-# Add your OPENROUTER_API_KEY to .env
-
-# Run with Docker
-docker build -t finally .
-docker run -v finally-data:/app/db -p 8000:8000 --env-file .env finally
-
-# Open http://localhost:8000
+```powershell
+cd backend
+uv sync --extra dev
+uv run market_data_demo.py
 ```
 
-## Environment Variables
+The demo streams simulated prices for 60 seconds or until stopped with `Ctrl+C`.
 
-| Variable | Required | Description |
-|---|---|---|
-| `OPENROUTER_API_KEY` | Yes | OpenRouter API key for AI chat |
-| `MASSIVE_API_KEY` | No | Massive (Polygon.io) key for real market data; omit to use simulator |
-| `LLM_MOCK` | No | Set `true` for deterministic mock LLM responses (testing) |
+To use Massive/Polygon.io instead of the simulator, set `MASSIVE_API_KEY` in the project environment:
 
-## Project Structure
-
-```
-finally/
-├── frontend/    # Next.js static export
-├── backend/     # FastAPI uv project
-├── planning/    # Project documentation and agent contracts
-├── test/        # Playwright E2E tests
-├── db/          # SQLite volume mount (runtime)
-└── scripts/     # Start/stop helpers
+```powershell
+$env:MASSIVE_API_KEY="your-api-key"
 ```
 
-## License
+## Tests
 
-See [LICENSE](LICENSE).
+Run the backend test suite and lint checks:
+
+```powershell
+cd backend
+uv run --extra dev pytest
+uv run --extra dev ruff check app tests
+```
+
+Additional backend usage details are in [backend/README.md](backend/README.md).
+
+## Project documentation
+
+- [Project plan](planning/PLAN.md) - vision, architecture, API contract, and implementation roadmap
+- [Market-data summary](planning/MARKET_DATA_SUMMARY.md) - completed market-data component
+- [License](LICENSE)
