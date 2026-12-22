@@ -454,3 +454,8 @@ The container is designed to deploy to AWS App Runner, Render, or any container 
 - Portfolio visualization: heatmap renders with correct colors, P&L chart has data points
 - AI chat (mocked): send a message, receive a response, trade execution appears inline
 - SSE resilience: disconnect and verify reconnection
+
+## Simplification Opportunities
+
+- Keep the current Docker and SQLite decisions for the single-user course scope; the future multi-user columns in every table can remain but should not imply implemented authentication or tenant isolation.
+- Define one shared trade-result structure internally rather than encoding validation outcomes only in natural-language chat text. Reuse the same result shape for manual trades and LLM trades to reduce branching, while keeping `message` for the user-facing explanation.
